@@ -37,7 +37,7 @@ include "includes/header.php";
                     <ul class="game-menu product-menu" data-game-menu>
                         <?php foreach ($producten as $index => $product): ?>
                             <?php
-                            $previewSource = "assets/images/deltarune/products/" . rawurlencode($product["afbeelding"]);
+                            $previewSource = "assets/images/deltarune/products/" . rawurlencode($product["afbeelding"]) . "?v=2";
                             ?>
                             <li>
                                 <a class="product-option<?php echo $index === 0 ? " selected" : ""; ?>"
@@ -51,7 +51,7 @@ include "includes/header.php";
                         <li><a href="index.php" data-game-back>back</a></li>
                     </ul>
                     <?php
-                    $previewSource = "assets/images/deltarune/products/" . rawurlencode($previewProduct["afbeelding"]);
+                    $previewSource = "assets/images/deltarune/products/" . rawurlencode($previewProduct["afbeelding"]) . "?v=2";
                     ?>
                     <div class="shop-preview product-menu-preview">
                         <img id="shop-preview-image" src="<?php echo htmlspecialchars($previewSource, ENT_QUOTES, "UTF-8"); ?>" alt="<?php echo htmlspecialchars($previewProduct["naam"], ENT_QUOTES, "UTF-8"); ?>">

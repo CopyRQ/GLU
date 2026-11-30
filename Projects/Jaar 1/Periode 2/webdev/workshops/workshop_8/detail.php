@@ -2,7 +2,7 @@
             <a href="index.php">&larr; Terug naar alle sneakers</a>
 
             <div class="detail">
-                <img src="../../../../../../Assets/Images/Webdev/airmax90.avif" alt="Nike Air Max 90">
+                <img src="../../../../../../../.../../../Assets/Images/Webdev/airmax90.png" alt="Nike Air Max 90">
                 <div class="info">
                     <h2>Nike Air Max 90</h2>
                     <p class="prijs">&euro; 149,99</p>

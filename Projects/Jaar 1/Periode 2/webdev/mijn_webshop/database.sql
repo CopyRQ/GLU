@@ -9,6 +9,21 @@ CREATE TABLE IF NOT EXISTS producten (
   afbeelding VARCHAR(100)
 );
 
+CREATE TABLE IF NOT EXISTS bestellingen (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL,
+  product_naam VARCHAR(100) NOT NULL,
+  prijs_per_stuk DECIMAL(6,2) NOT NULL,
+  voornaam VARCHAR(100) NOT NULL,
+  achternaam VARCHAR(100) NOT NULL,
+  email VARCHAR(254) NOT NULL,
+  aantal INT UNSIGNED NOT NULL,
+  aangemaakt_op TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_bestellingen_producten
+    FOREIGN KEY (product_id) REFERENCES producten(id)
+    ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
 INSERT INTO producten (naam, prijs, omschrijving, afbeelding)
 SELECT 'Aqua', 18.50, 'Een vrolijke Aqua plush voor je verzameling.', 'aqua.png'
 WHERE NOT EXISTS (SELECT 1 FROM producten WHERE naam = 'Aqua');

@@ -27,7 +27,7 @@ include "includes/header.php";
                 <p>Dit product bestaat niet (meer).</p>
                 <p><a class="pixel-link" href="index.php#producten">terug naar de plushies</a></p>
             <?php else: ?>
-                <h2 id="product"><img src="./assets/images/deltarune/spr_sparestar_0.png" alt=""> <?php echo htmlspecialchars($product["naam"], ENT_QUOTES, "UTF-8"); ?> plush</h2>
+                <h2 id="product"><img src="assets/images/deltarune/spr_sparestar_0.png" alt=""> <?php echo htmlspecialchars($product["naam"], ENT_QUOTES, "UTF-8"); ?> plush</h2>
                 <div class="detail-product">
                     <h3><?php echo htmlspecialchars($product["naam"], ENT_QUOTES, "UTF-8"); ?></h3>
                     <p class="prijs">&euro; <?php echo number_format((float) $product["prijs"], 2, ",", "."); ?></p>

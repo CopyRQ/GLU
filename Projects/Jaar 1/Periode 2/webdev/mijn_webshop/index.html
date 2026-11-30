@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dark World Finds</title>
+    <link
+      rel="icon"
+      href="assets/images/deltarune/spr_heart_0.png"
+      type="image/png"
+    />
+    <link rel="stylesheet" href="assets/css/style.css?v=1" />
+    <script src="assets/scripts/api-config.js?v=1" defer></script>
+    <script src="assets/scripts/shop.js?v=1" defer></script>
+  </head>
+  <body>
+    <div id="container">
+      <div class="shop-screen">
+        <div class="shop-scene">
+          <img
+            class="shop-background"
+            src="assets/images/deltarune/spr_shopbg1_0.png"
+            alt=""
+          />
+          <img
+            class="seam"
+            src="assets/images/deltarune/spr_seam_laugh_0.png"
+            alt="Seam the shopkeeper"
+          />
+          <h1>dark world finds</h1>
+        </div>
+
+        <div class="shop-panel">
+          <div class="dialogue" aria-live="polite">
+            <p>* Well now, a visitor.</p>
+            <p>* Browse if you like. Nothing here is in a hurry.</p>
+          </div>
+          <main id="content">
+            <h2>What would you like to do?</h2>
+            <ul class="game-menu" data-game-menu>
+              <li><a class="selected" href="#buy" data-action="buy">buy</a></li>
+              <li><a href="#talk" data-action="talk-menu">talk</a></li>
+              <li>
+                <a href="https://copyrq.github.io/GLU/" data-game-exit>exit</a>
+              </li>
+            </ul>
+          </main>
+        </div>
+      </div>
+      <footer id="footer">
+        <p>&copy; Dark World Finds</p>
+      </footer>
+    </div>
+  </body>
+</html>
