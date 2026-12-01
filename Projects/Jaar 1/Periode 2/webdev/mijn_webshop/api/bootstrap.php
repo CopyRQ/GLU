@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// stuur het antwoord als json
 function jsonResponse(array $body, int $status = 200): void
 {
     http_response_code($status);
@@ -42,6 +43,7 @@ header("Vary: Origin");
 header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type");
 
+// beantwoord een preflight-request
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "OPTIONS") {
     http_response_code(204);
     exit;
@@ -57,6 +59,7 @@ function requireMethod(string $method): void
 
 function database(): PDO
 {
+    // haal alle database-instellingen op
     $variables = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD"];
     $configuration = [];
     foreach ($variables as $variable) {

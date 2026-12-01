@@ -1,6 +1,8 @@
+-- maak of selecteer de webshopdatabase
 CREATE DATABASE IF NOT EXISTS mijn_webshop CHARACTER SET utf8mb4;
 USE mijn_webshop;
 
+-- tabel voor alle producten
 CREATE TABLE IF NOT EXISTS producten (
   id INT AUTO_INCREMENT PRIMARY KEY,
   naam VARCHAR(100) NOT NULL,
@@ -9,6 +11,7 @@ CREATE TABLE IF NOT EXISTS producten (
   afbeelding VARCHAR(100)
 );
 
+-- Veilig opnieuw uit te voeren: maakt de ontbrekende tabel ook aan in een bestaande database.
 CREATE TABLE IF NOT EXISTS bestellingen (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   product_id INT NOT NULL,
@@ -24,6 +27,7 @@ CREATE TABLE IF NOT EXISTS bestellingen (
     ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
+-- vul de eerste producten in
 INSERT INTO producten (naam, prijs, omschrijving, afbeelding)
 SELECT 'Aqua', 18.50, 'Een vrolijke Aqua plush voor je verzameling.', 'aqua.png'
 WHERE NOT EXISTS (SELECT 1 FROM producten WHERE naam = 'Aqua');

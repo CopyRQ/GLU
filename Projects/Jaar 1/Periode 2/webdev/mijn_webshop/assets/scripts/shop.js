@@ -1,4 +1,7 @@
+// basisadres voor de api
 const apiBaseUrl = (window.SHOP_API_BASE_URL || "").trim().replace(/\/+$/, "");
+
+// basisadres voor alle productafbeeldingen
 const productImagesUrl = new URL(
   "assets/images/deltarune/products/",
   document.baseURI,
@@ -7,6 +10,7 @@ const content = document.querySelector("#content");
 const dialogue = document.querySelector(".dialogue");
 let products = [];
 
+// maak een eenvoudig html-element
 function element(name, text, className) {
   const node = document.createElement(name);
   if (text !== undefined) {
@@ -19,6 +23,7 @@ function element(name, text, className) {
 }
 
 function setDialogue(lines, previewProduct) {
+  // maak het dialoogveld leeg
   dialogue.replaceChildren();
   for (const line of lines) {
     dialogue.append(element("p", `* ${line}`));
@@ -39,6 +44,7 @@ function setDialogue(lines, previewProduct) {
 }
 
 function setContent(title, node) {
+  // vervang de hoofdinhoud
   content.replaceChildren(element("h2", title));
   if (node) {
     content.append(node);
@@ -59,6 +65,7 @@ function makeLink(label, action, selected, isBack) {
 }
 
 function makeMenu(items) {
+  // maak een menu uit een lijst acties
   const menu = element("ul", undefined, "game-menu");
   menu.dataset.gameMenu = "";
   for (const item of items) {
@@ -115,6 +122,7 @@ function getProductImageUrl(product) {
 }
 
 async function apiRequest(path, options) {
+  // stop als de api niet is ingesteld
   if (!apiBaseUrl) {
     throw new Error("The PHP API URL has not been configured yet.");
   }
@@ -146,6 +154,7 @@ async function apiRequest(path, options) {
 }
 
 async function loadProducts() {
+  // haal producten op en sla ze op
   const data = await apiRequest("products.php");
   if (!Array.isArray(data)) {
     throw new Error("The PHP API returned an invalid product list.");
@@ -155,6 +164,7 @@ async function loadProducts() {
 }
 
 function renderMenu() {
+  // toon het hoofdmenu
   setDialogue([
     "Well now, a visitor.",
     "Browse if you like. Nothing here is in a hurry.",
@@ -174,6 +184,7 @@ function renderMenu() {
 }
 
 async function renderBuy() {
+  // toon de winkel en laad de producten
   setDialogue([
     "A collection of old finds, gathered over the years.",
     "See if anything catches your eye.",
@@ -213,6 +224,7 @@ async function renderBuy() {
 }
 
 function renderTalkMenu() {
+  // toon de praat-opties
   setDialogue(["What would you like to talk about?"]);
   setContent(
     "Talk",
@@ -226,6 +238,7 @@ function renderTalkMenu() {
 }
 
 function renderTalk(topic) {
+  // teksten voor de gekozen praat-optie
   const topics = {
     shop: "This was once part of the old Card Kingdom. A strange Knight upset its balance, and the Spade King took control.",
     wares:
@@ -308,6 +321,7 @@ function clearProductPreview() {
 }
 
 function renderProduct(product) {
+  // toon productdetails
   setDialogue(
     ["A curious little find.", "Have a closer look before you decide."],
     product,
@@ -327,6 +341,7 @@ function renderProduct(product) {
 }
 
 function renderOrder(product) {
+  // toon het bestelformulier
   setDialogue(
     ["Caught your eye, has it?", "Fill out the form when you are ready."],
     product,
@@ -396,6 +411,7 @@ function makeField(name, labelText, type, attributes) {
 }
 
 async function submitOrder(form) {
+  // verstuur het formulier naar de api
   const submit = form.querySelector('[type="submit"]');
   submit.disabled = true;
   const fields = Object.fromEntries(new FormData(form).entries());
@@ -432,6 +448,20 @@ async function submitOrder(form) {
 }
 
 content.addEventListener("click", async (event) => {
+  // verwerk menu- en productknoppen
+  const galleryThumb = event.target.closest("[data-gallery-thumb]");
+  if (galleryThumb) {
+    const mainImage = document.querySelector("#gallery-main-image");
+    if (mainImage) {
+      mainImage.src = galleryThumb.querySelector("img").src;
+      mainImage.alt = galleryThumb.dataset.imageAlt;
+      content.querySelectorAll("[data-gallery-thumb]").forEach((thumb) => {
+        thumb.setAttribute("aria-pressed", String(thumb === galleryThumb));
+      });
+    }
+    return;
+  }
+
   const link = event.target.closest("a[data-action]");
   if (!link) {
     return;
@@ -469,6 +499,7 @@ content.addEventListener("click", async (event) => {
 });
 
 content.addEventListener("submit", async (event) => {
+  // verwerk het bestelformulier
   if (event.target.matches("[data-order-form]")) {
     event.preventDefault();
     await submitOrder(event.target);
@@ -476,6 +507,7 @@ content.addEventListener("submit", async (event) => {
 });
 
 content.addEventListener("pointerover", (event) => {
+  // highlight het item onder de muis
   const menuLink = event.target.closest("[data-game-menu] a");
   if (menuLink) {
     selectMenuLink(menuLink);
@@ -494,6 +526,7 @@ content.addEventListener("pointerover", (event) => {
 });
 
 content.addEventListener("focusin", (event) => {
+  // highlight het item met toetsenbordfocus
   const menuLink = event.target.closest("[data-game-menu] a");
   if (menuLink) {
     selectMenuLink(menuLink);
@@ -512,6 +545,7 @@ content.addEventListener("focusin", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+  // ondersteun escape en pijltjestoetsen
   if (event.key === "Escape") {
     const back = content.querySelector("[data-game-back]");
     if (back) {
@@ -540,6 +574,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.addEventListener("click", (event) => {
+  // ga terug bij de exit-knop
   const exit = event.target.closest("[data-game-exit]");
   if (exit && window.history.length > 1) {
     event.preventDefault();

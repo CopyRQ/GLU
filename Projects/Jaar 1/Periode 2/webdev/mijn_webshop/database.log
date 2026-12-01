@@ -1,0 +1,49 @@
+PS C:\GLU> docker exec -it base-docker-xampp-main-mysql_db-1 mysql -uroot -p mijn_webshop
+Enter password: 
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 26
+Server version: 26.10.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> SHOW TABLES;
++------------------------+
+| Tables_in_mijn_webshop |
++------------------------+
+| bestellingen           |
+| producten              |
++------------------------+
+2 rows in set (0.006 sec)
+
+mysql> SELECT * FROM producten;
++----+---------+-------+---------------------------------------------------------+-------------+
+| id | naam    | prijs | omschrijving                                            | afbeelding  |
++----+---------+-------+---------------------------------------------------------+-------------+
+|  1 | Aqua    | 18.50 | Een vrolijke Aqua plush voor je verzameling.            | aqua.png    |
+|  2 | Jevil   | 16.00 | Een chaotische Jevil plush voor fans van de Dark World. | jevil.png   |
+|  3 | Ralsei  | 18.50 | Een zachte Ralsei plush voor op je bed of bureau.       | ralsei.png  |
+|  4 | Seth    | 15.00 | Een Seth plush voor je verzameling.                     | seth.png    |
+|  5 | Spamton | 17.50 | Een Spamton plush met een flinke dosis karakter.        | spamton.png |
+|  6 | Susie   | 19.00 | Een stoere Susie plush voor je verzameling.             | susie.png   |
+|  7 | Tenna   | 16.50 | Een Tenna plush voor fans van de Dark World.            | tenna.png   |
++----+---------+-------+---------------------------------------------------------+-------------+
+7 rows in set (0.001 sec)
+
+mysql> SELECT * FROM bestellingen;
++----+------------+--------------+----------------+----------+-----------------+---------------------------------+--------+---------------------+
+| id | product_id | product_naam | prijs_per_stuk | voornaam | achternaam      | email                           | aantal | aangemaakt_op       |
++----+------------+--------------+----------------+----------+-----------------+---------------------------------+--------+---------------------+
+|  1 |          1 | Aqua         |          18.50 | Michael  | van Eijnsbergen | michaelvaneijnsbergen@gmail.com |      1 | 2026-12-01 08:25:05 |
++----+------------+--------------+----------------+----------+-----------------+---------------------------------+--------+---------------------+
+1 row in set (0.001 sec)
+
+mysql> 

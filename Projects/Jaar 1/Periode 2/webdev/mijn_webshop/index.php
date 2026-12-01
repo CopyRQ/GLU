@@ -1,6 +1,11 @@
 <?php
+// laad de databaseverbinding
 include "includes/db.php";
+
+// haal alle producten op
 $producten = $pdo->query("SELECT id, naam, prijs, omschrijving, afbeelding FROM producten ORDER BY id")->fetchAll();
+
+// bepaal welk winkel-scherm open moet staan
 $screens = ["menu", "buy", "talk"];
 $screen = isset($_GET["screen"]) && is_string($_GET["screen"]) && in_array($_GET["screen"], $screens, true)
     ? $_GET["screen"]
@@ -20,6 +25,7 @@ $dialogueLines = match ($screen) {
 };
 $previewProduct = $screen === "buy" && count($producten) > 0 ? $producten[0] : null;
 $previewInMenu = $screen === "buy";
+// laad de hoofding
 include "includes/header.php";
 ?>
             <?php if ($screen === "menu"): ?>

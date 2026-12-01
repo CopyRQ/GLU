@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
+    <!-- instellingen voor tekenset en mobiel scherm -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dark World Finds</title>
     <link rel="icon" href="assets/images/deltarune/spr_heart_0.png" type="image/png">
-    <link rel="stylesheet" href="assets/css/style.css?v=20">
+    <link rel="stylesheet" href="assets/css/style.css?v=21">
 </head>
 <body>
     <div id="container">
         <div class="shop-screen">
+            <!-- bovenste winkelafbeelding -->
             <div class="shop-scene">
                 <img class="shop-background" src="assets/images/deltarune/spr_shopbg1_0.png" alt="">
                 <img class="seam" src="assets/images/deltarune/spr_seam_laugh_0.png" alt="Seam de winkelier">
@@ -27,7 +29,7 @@
                         $previewSource = "assets/images/deltarune/products/" . rawurlencode($previewProduct["afbeelding"]) . "?v=2";
                         ?>
                         <div class="shop-preview<?php echo !empty($largePreview) ? " shop-preview-large" : ""; ?>">
-                            <img id="shop-preview-image" src="<?php echo htmlspecialchars($previewSource, ENT_QUOTES, "UTF-8"); ?>" alt="<?php echo htmlspecialchars($previewProduct["naam"], ENT_QUOTES, "UTF-8"); ?>">
+                            <img id="<?php echo isset($productImages) && count($productImages) > 1 ? "gallery-main-image" : "shop-preview-image"; ?>" src="<?php echo htmlspecialchars($previewSource, ENT_QUOTES, "UTF-8"); ?>" alt="<?php echo htmlspecialchars($previewProduct["naam"], ENT_QUOTES, "UTF-8"); ?>">
                             <p id="shop-preview-name"><?php echo htmlspecialchars($previewProduct["naam"], ENT_QUOTES, "UTF-8"); ?></p>
                         </div>
                     <?php endif; ?>

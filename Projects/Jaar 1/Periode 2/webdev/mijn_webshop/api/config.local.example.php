@@ -1,4 +1,5 @@
 <?php
+// voorbeeldinstellingen voor de databaseverbinding
 return [
     "DB_HOST" => "",
     "DB_NAME" => "",

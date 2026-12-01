@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// start de api en controleer de methode
 require __DIR__ . "/bootstrap.php";
 requireMethod("POST");
 
@@ -10,6 +11,7 @@ if (stripos($contentType, "application/json") !== 0) {
 }
 
 try {
+    // lees json uit het request
     $order = json_decode(file_get_contents("php://input"), true, 512, JSON_THROW_ON_ERROR);
 } catch (JsonException $error) {
     jsonResponse(["error" => "The order request must contain valid JSON."], 400);
@@ -43,6 +45,7 @@ if (!is_string($email) || strlen($email) > 254 || !filter_var($email, FILTER_VAL
 
 try {
     $pdo = database();
+    // controleer of het product bestaat
     $productStatement = $pdo->prepare(
         "SELECT id, naam, prijs FROM producten WHERE id = :id"
     );
@@ -52,6 +55,7 @@ try {
         jsonResponse(["error" => "Product not found."], 404);
     }
 
+    // sla de nieuwe bestelling op
     $orderStatement = $pdo->prepare(
         "INSERT INTO bestellingen (product_id, product_naam, prijs_per_stuk, voornaam, achternaam, email, aantal)
          VALUES (:product_id, :product_naam, :prijs_per_stuk, :voornaam, :achternaam, :email, :aantal)"

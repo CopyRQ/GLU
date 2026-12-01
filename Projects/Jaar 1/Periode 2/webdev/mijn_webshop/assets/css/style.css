@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
 
+/* basisinstellingen */
 * {
     box-sizing: border-box;
 }
@@ -27,6 +28,7 @@ body {
 }
 
 #container {
+    /* hoofdlaag van de pagina */
     display: flex;
     flex-direction: column;
     width: min(100%, 1100px);
@@ -38,6 +40,7 @@ body {
 }
 
 .shop-screen {
+    /* winkelweergave */
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -46,6 +49,7 @@ body {
 }
 
 .shop-scene {
+    /* bovenste afbeelding en winkelier */
     position: relative;
     flex: 0 0 auto;
     height: auto;
@@ -85,6 +89,7 @@ body {
 }
 
 .shop-panel {
+    /* hoofdvak met dialoog en menu */
     display: grid;
     flex: 1;
     grid-template-columns: minmax(0, 2fr) minmax(230px, 0.8fr);
@@ -95,6 +100,7 @@ body {
 }
 
 .dialogue {
+    /* tekstvak aan de linkerkant */
     display: flex;
     flex-direction: column;
     grid-column: 1;
@@ -168,6 +174,7 @@ body {
 }
 
 #content {
+    /* menu en productinhoud aan de rechterkant */
     grid-column: 2;
     grid-row: 1;
     min-width: 0;
@@ -182,6 +189,7 @@ body {
 }
 
 .game-menu {
+    /* pixelstijl-menu */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -273,11 +281,50 @@ body {
     font-size: 28px;
 }
 
+.product-gallery {
+    margin: 8px 0;
+}
+
+.gallery-thumbnails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.gallery-thumb {
+    width: 52px;
+    height: 52px;
+    padding: 3px;
+    border: 2px solid #ffffff;
+    background: #000000;
+    cursor: pointer;
+}
+
+.gallery-thumb[aria-pressed="true"],
+.gallery-thumb:hover,
+.gallery-thumb:focus-visible {
+    border-color: #ffff00;
+}
+
+.gallery-thumb:focus-visible {
+    outline: 2px solid #ffff00;
+    outline-offset: 2px;
+}
+
+.gallery-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
 .detail-product p {
     margin: 8px 0;
 }
 
 .formulier {
+    /* bestelformulier */
     max-width: 400px;
 }
 
@@ -349,6 +396,7 @@ body {
 }
 
 #footer {
+    /* voetregel onderaan */
     display: flex;
     flex: 0 0 32px;
     align-items: center;
@@ -364,6 +412,7 @@ body {
 }
 
 @media (max-width: 640px) {
+    /* kleinere schermen */
     body {
         padding: 0;
     }
