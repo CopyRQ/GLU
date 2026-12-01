@@ -21,6 +21,7 @@ $productId = $bestellingOntvangen && isset($_POST["product_id"])
     : false;
 
 $product = false;
+// zoek het product uit het verstuurde formulier
 if ($bestellingOntvangen && $productId !== false) {
     $statement = $pdo->prepare(
         "SELECT id, naam, prijs, afbeelding FROM producten WHERE id = :id"
@@ -29,6 +30,7 @@ if ($bestellingOntvangen && $productId !== false) {
     $product = $statement->fetch();
 }
 
+// controleer alle verplichte formulierwaarden
 $formulierGeldig = $bestellingOntvangen
     && $voornaam !== ""
     && strlen($voornaam) <= 100
@@ -67,12 +69,14 @@ $dialogueLines = $formulierGeldig
 include "includes/header.php";
 ?>
             <?php if (!$bestellingOntvangen): ?>
+                <!-- nog geen bestelling verstuurd -->
                 <section class="game-message">
                     <h2>Bestelling niet verstuurd</h2>
                     <p>Gebruik het bestelformulier om een bestelling te plaatsen.</p>
                     <p><a class="pixel-link" href="index.php?screen=buy" data-game-back>terug naar de winkel</a></p>
                 </section>
             <?php elseif (!$formulierGeldig): ?>
+                <!-- ongeldige of onvolledige bestelling -->
                 <section class="game-message" role="alert">
                     <h2>Bestelling niet verwerkt</h2>
                     <p>Controleer het formulier en probeer het opnieuw.</p>
@@ -83,6 +87,7 @@ include "includes/header.php";
                     <?php endif; ?>
                 </section>
             <?php else: ?>
+                <!-- bevestiging na een geldige bestelling -->
                 <section class="game-message">
                     <h2>Bedankt!</h2>
                     <p>

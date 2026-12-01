@@ -29,6 +29,7 @@ $previewInMenu = $screen === "buy";
 include "includes/header.php";
 ?>
             <?php if ($screen === "menu"): ?>
+                <!-- hoofdmenu -->
                 <h2>What would you like to do?</h2>
                 <ul class="game-menu" data-game-menu>
                     <li><a class="selected" href="index.php?screen=buy">buy</a></li>
@@ -36,6 +37,7 @@ include "includes/header.php";
                     <li><a href="index.php" data-game-exit>exit</a></li>
                 </ul>
             <?php elseif ($screen === "buy"): ?>
+                <!-- productlijst -->
                 <h2>Buy</h2>
                 <?php if (count($producten) === 0): ?>
                     <p>There is nothing on the shelf right now.</p>
@@ -43,6 +45,7 @@ include "includes/header.php";
                     <ul class="game-menu product-menu" data-game-menu>
                         <?php foreach ($producten as $index => $product): ?>
                             <?php
+                            // maak een voorbeeldlink voor dit product
                             $previewSource = "assets/images/deltarune/products/" . rawurlencode($product["afbeelding"]) . "?v=2";
                             ?>
                             <li>
@@ -57,6 +60,7 @@ include "includes/header.php";
                         <li><a href="index.php" data-game-back>back</a></li>
                     </ul>
                     <?php
+                    // toon het eerste product als voorbeeld
                     $previewSource = "assets/images/deltarune/products/" . rawurlencode($previewProduct["afbeelding"]) . "?v=2";
                     ?>
                     <div class="shop-preview product-menu-preview">
@@ -65,6 +69,7 @@ include "includes/header.php";
                     </div>
                 <?php endif; ?>
             <?php elseif (!$topic): ?>
+                <!-- lijst met praatonderwerpen -->
                 <h2>Talk</h2>
                 <ul class="game-menu" data-game-menu>
                     <li><a class="selected" href="index.php?screen=talk&amp;topic=shop">the shop</a></li>
@@ -73,6 +78,7 @@ include "includes/header.php";
                     <li><a href="index.php" data-game-back>back</a></li>
                 </ul>
             <?php else: ?>
+                <!-- gesprek met het gekozen onderwerp -->
                 <h2>Talk</h2>
                 <ul class="game-menu" data-game-menu>
                     <li><a class="<?php echo $topic === "shop" ? "selected" : ""; ?>" href="index.php?screen=talk&amp;topic=shop">the shop</a></li>

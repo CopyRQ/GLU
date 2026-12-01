@@ -18,7 +18,9 @@
                 <h1>dark world finds</h1>
             </div>
 
+            <!-- vak voor dialoog en menu -->
             <div class="shop-panel<?php echo !empty($largePreview) ? " shop-panel-large-preview" : ""; ?><?php echo !empty($orderScreen) ? " shop-panel-order" : ""; ?>">
+                <!-- tekst van de winkelier -->
                 <div class="dialogue">
                     <?php foreach ($dialogueLines as $line): ?>
                         <p>* <?php echo htmlspecialchars($line, ENT_QUOTES, "UTF-8"); ?></p>
