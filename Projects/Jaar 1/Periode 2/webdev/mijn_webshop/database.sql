@@ -1,6 +1,5 @@
--- maak of selecteer de webshopdatabase
-CREATE DATABASE IF NOT EXISTS mijn_webshop CHARACTER SET utf8mb4;
-USE mijn_webshop;
+-- selecteer de database die je bij je hostingprovider hebt aangemaakt
+USE u260649_mijn_webshop;
 
 -- tabel voor alle producten
 CREATE TABLE IF NOT EXISTS producten (
