@@ -5,3 +5,6 @@
 [submodule "Projects/Extra/Unity"]
 	path = Projects/Extra/Unity
 	url = https://github.com/CopyRQ/Unity.git
+[submodule "Projects/Jaar 1/Periode 3/Module AI Developer"]
+	path = Projects/Jaar 1/Periode 3/Module AI Developer
+	url = https://github.com/CopyRQ/Module-AI-Developer.git
